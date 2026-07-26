@@ -4,28 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vizznity - Your Vision. Our Innovation.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#060A14;
   --bg-soft:#0B1322;
   --panel:#0E1A2E;
+  --panel-glass:rgba(14,26,46,0.55);
   --border:rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.14);
   --text:#EAF1FB;
   --text-dim:#8C9BB5;
   --blue:#2F7BFF;
   --cyan:#22D3EE;
   --green:#34E0A1;
   --grad: linear-gradient(90deg,#2F7BFF 0%, #22D3EE 55%, #34E0A1 100%);
+  --grad-soft: linear-gradient(135deg, rgba(47,123,255,0.16), rgba(34,211,238,0.10) 55%, rgba(52,224,161,0.14));
+  --font-display:'Space Grotesk', 'Inter', -apple-system, sans-serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ease-premium: cubic-bezier(0.16,1,0.3,1);
+  --shadow-soft: 0 20px 60px rgba(0,0,0,0.35);
+  --shadow-lift: 0 24px 70px rgba(3,10,25,0.55);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-family:var(--font-body);
   line-height:1.5;
   overflow-x:hidden;
 }
+h1,h2,h3,.brand-text .name,.transform-head span,.footer-brand span{font-family:var(--font-display);}
+.eyebrow,.process .eyebrow2,.contact-label,.footer-col h4,.transform-col h4,.brand-text .tag{font-family:var(--font-mono);}
+::selection{background:rgba(34,211,238,0.28);color:#fff;}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
 a{color:inherit;text-decoration:none;}
 .container{max-width:1280px;margin:0 auto;padding:0 32px;}
 
@@ -43,11 +59,17 @@ section[id]{scroll-margin-top:88px;}
 /* NAVBAR */
 header{
   display:flex;align-items:center;justify-content:space-between;
-  padding:20px 32px;
+  padding:18px 32px;
   border-bottom:1px solid var(--border);
   position:sticky;top:0;z-index:50;
-  background:rgba(6,10,20,0.85);
-  backdrop-filter:blur(12px);
+  background:rgba(6,10,20,0.72);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:var(--grad);opacity:0.35;
 }
 .brand{display:flex;align-items:center;gap:12px;}
 .brand img{height:38px;width:38px;object-fit:contain;}
@@ -100,12 +122,30 @@ nav a:hover{color:var(--text);}
   background:radial-gradient(circle, rgba(34,211,238,0.12), transparent 70%);
   pointer-events:none;
 }
+.hero-copy{position:relative;z-index:2;}
+.hero-particles{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.hero-particles span{
+  position:absolute;border-radius:50%;
+  background:var(--cyan);opacity:0.35;
+  animation:particleFloat linear infinite;
+}
+@keyframes particleFloat{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:.5;}
+  90%{opacity:.4;}
+  100%{transform:translateY(-140px) translateX(12px);opacity:0;}
+}
+@media(prefers-reduced-motion:reduce){.hero-particles span{animation:none;display:none;}}
+@media(max-width:900px){.hero-particles{display:none;}}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--border);
+  border:1px solid var(--border-strong);
+  background:rgba(34,211,238,0.06);
   border-radius:20px;
   padding:6px 14px;
-  font-size:13px;color:var(--cyan);
+  font-size:12px;letter-spacing:0.4px;color:var(--cyan);
   margin-bottom:24px;
 }
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:eyebrowPulse 1.8s ease-in-out infinite;}
@@ -114,11 +154,11 @@ nav a:hover{color:var(--text);}
   50%{box-shadow:0 0 0 5px rgba(34,211,238,0);}
 }
 h1{
-  font-size:54px;
-  font-weight:800;
-  line-height:1.1;
-  letter-spacing:-1px;
-  margin-bottom:20px;
+  font-size:58px;
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-1.5px;
+  margin-bottom:22px;
 }
 h1 .accent,h2 .accent,.process h2 .accent,.building h2 .accent,.story h2 .accent{
   background:var(--grad);
@@ -158,11 +198,18 @@ h1 .accent,h2 .accent,.process h2 .accent,.building h2 .accent,.story h2 .accent
 /* BUSINESS TRANSFORMATION CARD (replaces the old live-data dashboard mock) */
 .dash-wrap{position:relative;}
 .transform-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:22px 20px;
-  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+  background:linear-gradient(180deg, rgba(20,32,54,0.9), var(--panel) 60%);
+  border:1px solid var(--border-strong);
+  border-radius:16px;
+  padding:24px 22px;
+  box-shadow:var(--shadow-lift), inset 0 1px 0 rgba(255,255,255,0.04);
+  position:relative;
+  overflow:hidden;
+}
+.transform-card::before{
+  content:"";position:absolute;inset:-40% -20% auto -20%;height:60%;
+  background:radial-gradient(closest-side, rgba(34,211,238,0.10), transparent 70%);
+  pointer-events:none;
 }
 .transform-head{
   display:flex;align-items:center;gap:10px;
@@ -212,19 +259,32 @@ h1 .accent,h2 .accent,.process h2 .accent,.building h2 .accent,.story h2 .accent
 .transform-mid{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:8px;padding:0 6px;
+  position:relative;
 }
+.transform-mid::before{
+  content:"";position:absolute;top:50%;left:-14px;right:-14px;height:2px;
+  background:repeating-linear-gradient(90deg, var(--cyan) 0 6px, transparent 6px 12px);
+  background-size:200% 100%;
+  opacity:0.55;
+  animation:flowLine 1.4s linear infinite;
+  z-index:0;
+}
+@keyframes flowLine{to{background-position:-24px 0;}}
+@media(prefers-reduced-motion:reduce){.transform-mid::before{animation:none;}}
 .transform-mid .arrow-ic{
   width:30px;height:30px;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
   border-radius:50%;
-  background:rgba(34,211,238,0.1);
+  background:var(--bg-soft);
   border:1px solid rgba(34,211,238,0.25);
   font-size:15px;color:var(--cyan);
   animation:transformPulse 2s ease-in-out infinite;
+  z-index:1;
 }
 .transform-mid span{
   font-size:10px;font-weight:700;letter-spacing:0.3px;
   color:var(--cyan);text-align:center;line-height:1.3;max-width:72px;
+  background:var(--panel);z-index:1;padding:2px 4px;border-radius:4px;
 }
 @keyframes transformPulse{0%,100%{opacity:0.55;transform:translateX(0);}50%{opacity:1;transform:translateX(3px);}}
 @media(max-width:520px){
@@ -264,20 +324,25 @@ h1 .accent,h2 .accent,.process h2 .accent,.building h2 .accent,.story h2 .accent
   display:grid;grid-template-columns:repeat(5,1fr);
   gap:0;position:relative;
 }
+.steps::before{
+  content:"";position:absolute;top:32px;left:36px;right:36px;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(34,211,238,0.35) 10%, rgba(34,211,238,0.35) 90%, transparent);
+  z-index:0;
+}
 .step{
-  background:var(--panel);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%), var(--panel);
   border:1px solid var(--border);
   border-radius:12px;
   padding:28px 18px;
   text-align:left;
   position:relative;
   margin:0 8px;
-  transition:opacity .45s ease, transform .45s cubic-bezier(0.16,1,0.3,1), border-color .2s, box-shadow .3s;
+  transition:opacity .45s ease, transform .45s var(--ease-premium), border-color .2s, box-shadow .3s;
 }
 .step:hover{
-  transform:translateY(-5px);
+  transform:translateY(-6px);
   border-color:var(--cyan);
-  box-shadow:0 12px 32px rgba(34,211,238,0.1);
+  box-shadow:0 16px 40px rgba(34,211,238,0.12);
 }
 .step .circle{
   width:48px;height:48px;border-radius:50%;
@@ -569,17 +634,17 @@ h1 .accent,h2 .accent,.process h2 .accent,.building h2 .accent,.story h2 .accent
   gap:20px;
 }
 .audience-card{
-  background:var(--panel);
+  background:linear-gradient(180deg, rgba(255,255,255,0.025), transparent 55%), var(--panel);
   border:1px solid var(--border);
   border-radius:14px;
   padding:36px 24px;
   text-align:left;
-  transition:opacity .45s ease, transform .45s cubic-bezier(0.16,1,0.3,1), border-color .2s, box-shadow .3s;
+  transition:opacity .45s ease, transform .45s var(--ease-premium), border-color .2s, box-shadow .3s;
 }
 .audience-card:hover{
-  transform:translateY(-5px);
+  transform:translateY(-6px);
   border-color:var(--cyan);
-  box-shadow:0 12px 32px rgba(34,211,238,0.1);
+  box-shadow:0 18px 40px rgba(34,211,238,0.12);
 }
 .audience-icon{
   width:52px;height:52px;
@@ -607,18 +672,18 @@ h1 .accent,h2 .accent,.process h2 .accent,.building h2 .accent,.story h2 .accent
   gap:20px;
 }
 .building-card{
-  background:var(--panel);
+  background:linear-gradient(180deg, rgba(255,255,255,0.025), transparent 55%), var(--panel);
   border:1px solid var(--border);
   border-radius:14px;
   padding:28px 26px;
   text-align:left;
   display:flex;align-items:flex-start;gap:14px;
-  transition:opacity .45s ease, transform .45s cubic-bezier(0.16,1,0.3,1), border-color .2s, box-shadow .3s;
+  transition:opacity .45s ease, transform .45s var(--ease-premium), border-color .2s, box-shadow .3s;
 }
 .building-card:hover{
-  transform:translateY(-5px);
+  transform:translateY(-6px);
   border-color:var(--blue);
-  box-shadow:0 12px 32px rgba(47,123,255,0.1);
+  box-shadow:0 18px 40px rgba(47,123,255,0.12);
 }
 .building-card-dot{
   width:38px;height:38px;border-radius:10px;flex-shrink:0;
@@ -845,7 +910,8 @@ header{z-index:50;}
 </header>
 
 <section class="hero" id="home">
-  <div>
+  <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+  <div class="hero-copy">
     <div class="eyebrow"><span class="dot"></span> Transforming Manual Processes into Smart Systems</div>
     <h1>Custom Business Tools That <span class="accent">Automate Your Processes</span></h1>
     <p class="sub">We design and build custom business tools that replace spreadsheets, emails, and manual workflows with solutions tailored to the way your business operates.</p>
@@ -1300,6 +1366,63 @@ document.querySelectorAll('.audience-grid, .building-grid, .steps, .contact-grid
   staggerObserver.observe(grid);
 });
 
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============ PREMIUM MOTION LAYER (GSAP) ============ */
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof gsap === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero load sequence: eyebrow -> headline words -> sub -> ctas -> feature row */
+  if (!reduced) {
+    const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTimeline
+      .from('.eyebrow', { opacity: 0, y: -12, duration: .5 })
+      .from('h1', { opacity: 0, y: 24, filter: 'blur(6px)', duration: .7 }, '-=.25')
+      .from('.hero p.sub', { opacity: 0, y: 16, duration: .6 }, '-=.35')
+      .from('.hero-ctas', { opacity: 0, y: 16, duration: .5 }, '-=.35')
+      .from('.feature-row .feature-badge', { opacity: 0, y: 10, stagger: .08, duration: .45 }, '-=.25')
+      .from('.dash-wrap', { opacity: 0, y: 20, duration: .7 }, '-=.5');
+
+    /* Section headings: gentle reveal as they scroll in */
+    gsap.utils.toArray('.process h2, .audience h2, .building h2, .story h2, .contact h2').forEach(function(el){
+      gsap.from(el, {
+        opacity: 0, y: 22, duration: .6, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' }
+      });
+    });
+
+    /* Mesh blob parallax tied to scroll position */
+    gsap.utils.toArray('.mesh-bg span').forEach(function(blob, i){
+      gsap.to(blob, {
+        y: (i % 2 === 0 ? -60 : 50),
+        ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 }
+      });
+    });
+  }
+
+  /* Ambient hero particles */
+  const field = document.getElementById('heroParticles');
+  if (field && !reduced) {
+    const count = window.innerWidth < 700 ? 0 : 16;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      const size = 2 + Math.random() * 3;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.top = 20 + Math.random() * 70 + '%';
+      dot.style.animationDuration = (8 + Math.random() * 10) + 's';
+      dot.style.animationDelay = (Math.random() * 8) + 's';
+      field.appendChild(dot);
+    }
+  }
+})();
 </script>
 
 </body>
