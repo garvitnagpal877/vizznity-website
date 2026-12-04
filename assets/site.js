@@ -177,7 +177,8 @@
       downloadFilename: 'To-Do-by-Vizznity-Setup.exe',
       fileType: '.exe',
       demoUrl: null,
-      documentationUrl: null,
+      documentationUrl: 'to-do-guide.html',
+      documentationLabel: 'How to Use',
       requirements: 'Windows',
       version: '1.1.0',
       ctaLabel: 'Download for Windows',
@@ -535,7 +536,8 @@
       }
 
       if (isSafeUrl(product.documentationUrl)) {
-        appendActionLink(swModalActions, 'Documentation', product.documentationUrl, 'sw-sec-link', 'Documentation for ' + product.name, false);
+        const docLabel = product.documentationLabel || 'Documentation';
+        appendActionLink(swModalActions, docLabel, product.documentationUrl, 'sw-sec-link', docLabel + ' — ' + product.name, false);
       }
       if (isSafeUrl(product.demoUrl)) {
         const demoLink = appendActionLink(swModalActions, 'View Demo', product.demoUrl, 'sw-sec-link', 'View demo for ' + product.name, false);
@@ -703,7 +705,8 @@
     const secLinks = document.createElement('div');
     secLinks.className = 'sw-sec-links';
     if (isSafeUrl(product.documentationUrl)) {
-      appendActionLink(secLinks, 'User guide', product.documentationUrl, 'sw-sec-link', 'Read user guide for ' + product.name, false);
+      const docLabel = product.documentationLabel || 'User guide';
+      appendActionLink(secLinks, docLabel, product.documentationUrl, 'btn btn-secondary btn-sm sw-guide-btn', docLabel + ' — ' + product.name, false);
     }
     if (isSafeUrl(product.demoUrl)) {
       appendActionLink(secLinks, 'Preview', product.demoUrl, 'sw-sec-link', 'Preview ' + product.name, false);
