@@ -173,7 +173,7 @@
       freeEdition: null,
       paidEdition: null,
       productUrl: null,
-      downloadUrl: 'downloads/To-Do-by-Vizznity-Setup.exe',
+      downloadUrl: 'https://github.com/garvitnagpal877/vizznity-website/releases/download/v1.1.0/To-Do-by-Vizznity-Setup.exe',
       downloadFilename: 'To-Do-by-Vizznity-Setup.exe',
       fileType: '.exe',
       demoUrl: null,
